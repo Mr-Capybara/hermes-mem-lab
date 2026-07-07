@@ -1,0 +1,35 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.npm/
+.pnpm-store/
+
+# Build and cache outputs
+dist/
+build/
+.cache/
+tmp/
+temp/
+
+# Experiment outputs that may become large
+experiments/results/
+experiments/traces/
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/
+
