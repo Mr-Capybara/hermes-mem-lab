@@ -1,45 +1,46 @@
-# Current Status
+# 当前状态
 
-Last updated: 2026-07-07
+最后更新：2026-07-07
 
-## Workspace Inspection
+## 工作区检查
 
-- Working directory: `/Users/yinzehua/code/hermes-mem-lab`
-- Initial state: empty directory
-- Git state at first inspection: not a git repository
-- Existing project files before initialization: none
+- 工作目录：`/Users/yinzehua/code/hermes-mem-lab`
+- 初始状态：空目录
+- 首次检查时的 git 状态：不是 git 仓库
+- 初始化前已有项目文件：无
 
-## What Was Done
+## 已完成
 
-- Created a documentation structure for long-running project continuity.
-- Captured the project scope, phase plan, rules, deployment notes, evaluation plan, and record templates.
-- Added a basic `.gitignore` for secrets, dependencies, caches, and large experiment outputs.
-- Initialized a local git repository for tracking project evolution.
+- 已创建适合长期项目接续的文档结构。
+- 已记录项目范围、阶段规划、规则、部署记录、评测计划和记录模板。
+- 已添加基础 `.gitignore`，覆盖 secret、依赖、缓存和大体积实验输出。
+- 已初始化本地 git 仓库，用于跟踪项目演进。
+- 已将项目文档整体改为中文表达，保留必要技术名词和文件名。
 
-## Active TODO
+## 当前 TODO
 
-1. Confirm the exact Hermes upstream repository or internal source.
-2. Clone or import Hermes into a documented location, likely `third_party/hermes/`.
-3. Identify Hermes runtime requirements and minimal local run command.
-4. Install or clone mem0 after the Hermes deployment shape is clear.
-5. Create `.env.example` once required keys and providers are known.
-6. Run the first Hermes smoke test.
-7. Record Hermes native memory behavior and storage format.
+1. 确认准确的 Hermes 上游仓库或内部来源。
+2. 将 Hermes clone 或导入到已记录位置，暂定 `third_party/hermes/`。
+3. 确认 Hermes 运行时要求和最小本地运行命令。
+4. 在 Hermes 部署形态清楚后，安装或 clone mem0。
+5. 明确所需 key 和 provider 后，创建 `.env.example`。
+6. 运行第一次 Hermes smoke test。
+7. 记录 Hermes 原生记忆行为和存储格式。
 
-## Open Questions
+## 未决问题
 
-- Which exact Hermes project should be used?
-  - The user described Hermes as a lightweight, modifiable agent base with its own memory system.
-  - Public search results for "Hermes Agent" are not yet enough to safely identify the canonical repository.
-- Should external dependencies be vendored as git submodules, plain clones under `third_party/`, or installed as package dependencies?
-- Which model provider should be used for local smoke tests?
-- Should the first mem0 deployment use the public Python package, source checkout, or a local service setup?
+- 应使用哪个准确的 Hermes 项目？
+  - 用户描述的 Hermes 是一个轻量、易修改、带原生记忆系统的 agent 基座。
+  - 公开搜索 “Hermes Agent” 的结果还不足以安全确认 canonical repository。
+- 外部依赖应使用 git submodule、`third_party/` 下的普通 clone，还是 package dependency？
+- 本地 smoke test 使用哪个模型 provider？
+- 第一次 mem0 部署应使用公开 Python package、源码 checkout，还是本地服务形态？
 
-## Current Blockers
+## 当前阻塞
 
-- Hermes cannot be deployed safely until the exact upstream/source is confirmed.
-- Network access or user approval may be required to clone repositories or install packages.
+- 在准确 upstream/source 确认前，不能安全部署 Hermes。
+- clone 仓库或安装包可能需要网络访问或用户授权。
 
-## Next Recommended Action
+## 下一步建议
 
-Confirm the Hermes repository/source, then deploy Hermes first. After Hermes can run a minimal conversation/task loop, add mem0 as an external memory adapter and preserve no-memory mode as a baseline.
+先确认 Hermes 仓库或来源，然后优先部署 Hermes。等 Hermes 能跑通最小对话/任务循环后，再把 mem0 作为外部记忆 adapter 接入，同时保留无记忆模式作为 baseline。

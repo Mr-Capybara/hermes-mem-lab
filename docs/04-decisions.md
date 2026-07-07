@@ -1,64 +1,64 @@
-# Decision Log
+# 决策记录
 
-This file records lightweight architecture and project decisions.
+本文件记录轻量级架构决策和项目决策。
 
-Use the template in [templates/decision-record.md](templates/decision-record.md) for substantial decisions.
+较重要的决策请使用 [templates/decision-record.md](templates/decision-record.md) 模板。
 
-## DR-0001: Keep Long-Running Project State in Repository Docs
+## DR-0001：将长期项目状态保存在仓库文档中
 
-Date: 2026-07-07
+日期：2026-07-07
 
-Status: accepted
+状态：已接受
 
-Decision:
+决策：
 
-Maintain project state in repository documents so future Codex sessions can resume without relying on chat history.
+项目状态保存在仓库文档中，让后续 Codex 会话不依赖聊天历史也能继续推进。
 
-Context:
+背景：
 
-The project is a long-running exploration of agent memory systems and cannot be completed in one session.
+本项目是 agent 记忆系统的长期探索，不可能在单次会话中完成。
 
-Consequences:
+影响：
 
-- Every substantial session should update the project status.
-- Architectural choices and experiment results should be recorded as they happen.
-- Documentation becomes part of the research artifact, not just project overhead.
+- 每次有实质进展的会话都应更新项目状态。
+- 架构选择和实验结果应及时记录。
+- 文档是研究产物的一部分，而不只是项目负担。
 
-## DR-0002: Confirm Hermes Source Before Deployment
+## DR-0002：部署前先确认 Hermes 来源
 
-Date: 2026-07-07
+日期：2026-07-07
 
-Status: accepted
+状态：已接受
 
-Decision:
+决策：
 
-Do not clone or install a Hermes project until the exact upstream repository or internal source is confirmed.
+在准确的上游仓库或内部来源确认前，不 clone 或安装任何 Hermes 项目。
 
-Context:
+背景：
 
-The workspace is empty and public search results do not uniquely identify the Hermes agent base described by the user.
+工作区初始为空，公开搜索结果无法唯一确认用户描述的 Hermes agent 基座。
 
-Consequences:
+影响：
 
-- Deployment is briefly blocked on source confirmation.
-- This avoids building the project around the wrong Hermes implementation.
+- 部署会短暂阻塞在来源确认上。
+- 这可以避免把项目建立在错误的 Hermes 实现上。
 
-## DR-0003: Initialize This Workspace as a Git Repository
+## DR-0003：将本工作区初始化为 git 仓库
 
-Date: 2026-07-07
+日期：2026-07-07
 
-Status: accepted
+状态：已接受
 
-Decision:
+决策：
 
-Use a local git repository for the project workspace.
+本项目工作区使用本地 git 仓库。
 
-Context:
+背景：
 
-The project is expected to run across many sessions and accumulate code, experiments, decisions, and evaluation results.
+本项目会跨多次会话推进，并逐步积累代码、实验、决策和评测结果。
 
-Consequences:
+影响：
 
-- Documentation and implementation changes can be reviewed and checkpointed.
-- Future sessions can inspect change history when needed.
-- Large experiment outputs should stay ignored unless a specific result should be preserved.
+- 文档和实现改动可以被审阅和 checkpoint。
+- 后续会话可在需要时查看变更历史。
+- 大体积实验输出默认应保持 ignored，除非某个特定结果需要保留。

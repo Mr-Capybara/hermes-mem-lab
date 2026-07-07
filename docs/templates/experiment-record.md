@@ -1,37 +1,36 @@
-# Experiment: Title
+# 实验：标题
 
-Date: YYYY-MM-DD
+日期：YYYY-MM-DD
 
-## Objective
+## 目标
 
-What question is this experiment trying to answer?
+这个实验要回答什么问题？
 
-## Setup
+## 设置
 
-- Agent:
-- Memory backend:
-- Model/provider:
-- Task set:
-- Code version:
-- Config:
+- Agent：
+- 记忆后端：
+- Model/provider：
+- 任务集：
+- 代码版本：
+- 配置：
 
-## Procedure
+## 流程
 
-What was run?
+运行了什么？
 
-## Results
+## 结果
 
-What happened?
+发生了什么？
 
-## Observations
+## 观察
 
-What seems important?
+哪些现象看起来重要？
 
-## Limitations
+## 限制
 
-What should not be over-interpreted?
+哪些内容不应被过度解读？
 
-## Follow-Up
+## 后续行动
 
-What should happen next?
-
+下一步应该做什么？

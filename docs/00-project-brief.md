@@ -1,75 +1,74 @@
-# Project Brief
+# 项目简介
 
-## Long-Term Goal
+## 长期目标
 
-Build a mature, stable, reusable agent memory system design through iterative engineering and evaluation.
+通过持续工程实践和评测，形成一套成熟、稳定、可复用的 agent 记忆系统设计。
 
-The target system should eventually support:
+目标系统最终应支持：
 
-- local agent operation
-- user conversations
-- task execution
-- tool calling
-- automated evaluation
-- long-term memory
-- experience consolidation
-- skill storage and reuse
-- measurable comparison against no-memory baselines
+- 本地 agent 运行
+- 用户对话
+- 任务执行
+- 工具调用
+- 自动化评测
+- 长期记忆
+- 经验沉淀
+- skill 存储与复用
+- 与无记忆 baseline 的可度量对比
 
-## Current Phase Scope
+## 当前阶段范围
 
-Only the first three major goals are active:
+当前只推进前三个主要目标：
 
-1. Deploy and run a local agent based on Hermes.
-2. Integrate a memory system, starting from mem0.
-3. Construct or adopt evaluation scenarios for measuring memory effectiveness.
+1. 部署并跑通一个基于 Hermes 的本地 agent。
+2. 接入一个记忆系统，起点使用 mem0。
+3. 构造或接入评测场景，用来衡量记忆系统的效果。
 
-The following are explicitly deferred:
+以下内容明确延后：
 
-- deep memory-system tuning
-- advanced memory optimization
-- internal company-agent validation
-- production hardening
-- large-scale benchmark automation
+- 深入记忆系统调优
+- 高级记忆优化
+- 公司内部 agent 真实场景验证
+- 生产级稳定性建设
+- 大规模 benchmark 自动化
 
-## Initial Technical Direction
+## 初始技术方向
 
-### Agent Base
+### Agent 基座
 
-Hermes is the preferred agent base because it is expected to be light, modifiable, and suitable as an experimental platform.
+优先使用 Hermes 作为 agent 基座，因为它预期更轻量、更容易修改，也更适合作为实验平台。
 
-Hermes's built-in memory system should be treated as:
+Hermes 自带记忆系统应被视为：
 
-- a baseline
-- a reference implementation
-- a possible future integration point with mem0
+- baseline
+- 参考实现
+- 未来与 mem0 融合优化的潜在入口
 
-### Memory Layer
+### 记忆层
 
-mem0 is the starting memory layer because it is designed as an independent memory system that can be integrated into agents and later optimized.
+mem0 是初始记忆层，因为它是相对独立的记忆系统，适合先集成到 agent 中，再作为后续优化对象。
 
-### Evaluation Directions
+### 评测方向
 
-Initial evaluation should cover:
+初始评测应覆盖：
 
-- no memory vs memory
-- long-term user preference memory
-- project knowledge memory
-- multi-session task continuity
-- experience consolidation and reuse
-- skill generation and reuse
-- expired, conflicting, or incorrect memory handling
-- external memory benchmarks where practical
-- small custom task sets where external benchmarks are too heavy
+- 无记忆 vs 有记忆
+- 用户偏好长期记忆
+- 项目知识记忆
+- 多 session 任务连续性
+- 经验沉淀与复用
+- skill 生成与复用
+- 过期记忆、冲突记忆、错误记忆处理
+- 可行时接入外部记忆 benchmark
+- 外部 benchmark 过重时，构造小规模自定义任务集
 
-## Collaboration Requirements
+## 协作要求
 
-This is a long-running project. Every working session should leave enough state for a future Codex session to continue without losing context.
+这是一个长期项目。每次工作会话都要留下足够的仓库内状态，让后续 Codex 会话不依赖聊天记录也能继续推进。
 
-At minimum, update:
+至少需要持续更新：
 
-- [Current Status](03-current-status.md) when task state changes
-- [Decision Log](04-decisions.md) when a technical choice is made
-- [Experiment Log](05-experiment-log.md) when an experiment or benchmark run happens
-- [Deployment Notes](06-deployment.md) when setup steps are discovered or changed
-
+- 任务状态变化时，更新 [当前状态](03-current-status.md)
+- 做出技术选择时，更新 [决策记录](04-decisions.md)
+- 运行实验或 benchmark 时，更新 [实验记录](05-experiment-log.md)
+- 发现或修改部署步骤时，更新 [部署记录](06-deployment.md)

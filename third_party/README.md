@@ -1,8 +1,8 @@
-# Third-Party Sources
+# 第三方源码
 
-This directory is intended for external source checkouts such as Hermes or mem0, if the project uses source-based integration.
+如果项目采用源码集成方式，本目录用于放置 Hermes、mem0 等外部源码 checkout。
 
-Planned layout:
+计划布局：
 
 ```text
 third_party/
@@ -10,5 +10,4 @@ third_party/
 └── mem0/
 ```
 
-Record exact source URLs, commits, package versions, and setup commands in `docs/06-deployment.md`.
-
+请在 `docs/06-deployment.md` 中记录准确 source URL、commit、package version 和 setup command。

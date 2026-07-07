@@ -1,20 +1,19 @@
-# Experiment Log
+# 实验记录
 
-No experiments have been run yet.
+尚未运行任何实验。
 
-Future experiment records should include:
+未来实验记录应包含：
 
-- date
-- objective
-- setup
-- agent mode
-- memory backend
+- 日期
+- 目标
+- 设置
+- agent 模式
+- 记忆后端
 - model/provider
-- task set
-- scoring method
-- results
-- observations
-- follow-up tasks
+- 任务集
+- 评分方法
+- 结果
+- 观察
+- 后续任务
 
-Use [templates/experiment-record.md](templates/experiment-record.md) for detailed entries.
-
+详细条目请使用 [templates/experiment-record.md](templates/experiment-record.md) 模板。

@@ -1,8 +1,8 @@
-# Experiments
+# 实验
 
-This directory is for benchmark tasks, fixtures, traces, and result files.
+本目录用于存放 benchmark 任务、fixture、trace 和结果文件。
 
-Suggested future layout:
+建议后续布局：
 
 ```text
 experiments/
@@ -12,5 +12,4 @@ experiments/
 └── results/
 ```
 
-Do not store secrets or private production data here.
-
+不要在这里存放 secret 或生产环境私有数据。

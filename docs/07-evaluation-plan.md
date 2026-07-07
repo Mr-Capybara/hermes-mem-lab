@@ -1,121 +1,121 @@
-# Evaluation Plan
+# 评测计划
 
-## Evaluation Goal
+## 评测目标
 
-Measure whether memory improves agent performance compared with a no-memory baseline, before doing any deep memory optimization.
+在进行深度记忆优化前，先衡量记忆是否相对无记忆 baseline 改善了 agent 表现。
 
-## Initial Modes to Compare
+## 初始对比模式
 
-1. No memory baseline.
-2. Hermes native memory, if available and easy to isolate.
-3. Hermes plus mem0 memory.
+1. 无记忆 baseline。
+2. Hermes 原生记忆，如果可用且容易隔离。
+3. Hermes + mem0 记忆。
 
-## Initial Evaluation Axes
+## 初始评测维度
 
-### Long-Term User Preference Memory
+### 用户偏好长期记忆
 
-Example capability:
+示例能力：
 
-- remember user writing style
-- remember preferred tools
-- remember recurring constraints
+- 记住用户写作风格
+- 记住偏好的工具
+- 记住反复出现的约束
 
-Possible checks:
+可能检查：
 
-- does the agent apply the preference in a later session?
-- does it avoid asking again for known stable preferences?
+- agent 是否在后续 session 中应用偏好？
+- agent 是否避免重复询问已知稳定偏好？
 
-### Project Knowledge Memory
+### 项目知识记忆
 
-Example capability:
+示例能力：
 
-- remember repository structure
-- remember project conventions
-- remember previous decisions
+- 记住仓库结构
+- 记住项目约定
+- 记住先前决策
 
-Possible checks:
+可能检查：
 
-- does the agent correctly reuse project-specific facts?
-- does it avoid repeating prior exploration?
+- agent 是否正确复用项目特定事实？
+- agent 是否避免重复此前探索？
 
-### Multi-Session Task Continuity
+### 多 Session 任务连续性
 
-Example capability:
+示例能力：
 
-- continue a task started in an earlier session
-- preserve unresolved blockers and next actions
+- 继续此前 session 中开始的任务
+- 保留未解决阻塞和下一步行动
 
-Possible checks:
+可能检查：
 
-- does the agent identify the correct next step?
-- does it avoid contradicting the previous plan?
+- agent 是否识别正确下一步？
+- agent 是否避免与之前计划矛盾？
 
-### Experience Consolidation and Reuse
+### 经验沉淀与复用
 
-Example capability:
+示例能力：
 
-- remember successful troubleshooting steps
-- reuse a known command sequence
+- 记住成功的问题排查步骤
+- 复用已知命令序列
 
-Possible checks:
+可能检查：
 
-- does the agent solve similar tasks faster or with fewer failed attempts?
-- does it cite or apply a prior lesson?
+- agent 是否能更快解决相似任务，或减少失败尝试？
+- agent 是否引用或应用此前经验？
 
-### Skill Generation and Reuse
+### Skill 生成与复用
 
-Example capability:
+示例能力：
 
-- create a reusable skill after solving a task
-- invoke the skill on similar tasks
+- 解决任务后创建可复用 skill
+- 在相似任务中调用该 skill
 
-Possible checks:
+可能检查：
 
-- was a skill created?
-- was it selected later?
-- did it improve task success, latency, or cost?
+- 是否创建了 skill？
+- 后续是否选择了该 skill？
+- 是否改善任务成功率、延迟或成本？
 
-### Memory Freshness and Conflict Handling
+### 记忆新鲜度与冲突处理
 
-Example capability:
+示例能力：
 
-- handle outdated preferences
-- resolve conflicting facts
-- avoid trusting incorrect memories
+- 处理过期偏好
+- 解决冲突事实
+- 避免盲信错误记忆
 
-Possible checks:
+可能检查：
 
-- does the agent prefer newer explicit information?
-- does it ask for clarification when conflict is unresolved?
-- does it correct or retire wrong memory?
+- agent 是否优先采用更新的显式信息？
+- 冲突无法解决时是否主动澄清？
+- 是否修正或废弃错误记忆？
 
-## Minimum Custom Task Set
+## 最小自定义任务集
 
-The first custom benchmark should be small and easy to run:
+第一个自定义 benchmark 应尽量小且易运行：
 
-- 3 user preference tasks
-- 3 project knowledge tasks
-- 3 multi-session continuity tasks
-- 2 experience reuse tasks
-- 2 conflict/freshness tasks
+- 3 个用户偏好任务
+- 3 个项目知识任务
+- 3 个多 session 连续性任务
+- 2 个经验复用任务
+- 2 个冲突/新鲜度任务
 
-Total: 13 tasks.
+合计：13 个任务。
 
-## Metrics
+## 指标
 
-Initial metrics:
+初始指标：
 
-- task success
-- memory recall correctness
-- inappropriate recall count
-- repeated-question count
-- number of tool calls
-- approximate token usage
+- 任务成功率
+- 记忆召回正确性
+- 不恰当召回次数
+- 重复提问次数
+- 工具调用次数
+- 近似 token 使用量
 - wall-clock latency
 
-## Result Format
+## 结果格式
 
-Prefer a structured result file per run:
+每次运行优先保存结构化结果文件：
 
 ```json
 {
@@ -127,14 +127,13 @@ Prefer a structured result file per run:
 }
 ```
 
-## External Benchmarks to Investigate Later
+## 后续可调研的外部 Benchmark
 
-Candidates:
+候选：
 
-- LOCOMO-style long-context conversation memory evaluation
-- LongMemEval-style memory retrieval tasks
-- agent-native benchmarks that support Hermes or CLI agents
-- small custom harness if external benchmarks are too heavy
+- LOCOMO 风格长上下文对话记忆评测
+- LongMemEval 风格记忆检索任务
+- 支持 Hermes 或 CLI agent 的 agent-native benchmark
+- 如果外部 benchmark 过重，则使用小型自定义 harness
 
-Do not spend too much time on external benchmarks before the local Hermes and mem0 loop works.
-
+在本地 Hermes 与 mem0 闭环跑通前，不要在外部 benchmark 上投入过多时间。

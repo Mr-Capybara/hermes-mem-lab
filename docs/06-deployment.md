@@ -1,14 +1,14 @@
-# Deployment Notes
+# 部署记录
 
-## Current Deployment Status
+## 当前部署状态
 
-Hermes and mem0 are not deployed yet.
+Hermes 和 mem0 尚未部署。
 
-The workspace has only project documentation at this point.
+当前工作区只有项目文档。
 
-## Intended Local Layout
+## 预期本地布局
 
-Unless a better layout is chosen later:
+除非后续选择并记录更合适的布局，否则暂定：
 
 ```text
 third_party/
@@ -16,59 +16,58 @@ third_party/
 └── mem0/
 ```
 
-Alternative:
+备选方式：
 
-- keep Hermes as source under `third_party/hermes/`
-- install mem0 as a Python package if it is only used as a library
-- record exact package version in this file
+- 将 Hermes 源码放在 `third_party/hermes/`
+- 如果 mem0 只作为库使用，则用 Python package 方式安装
+- 在本文件中记录准确 package version
 
-## Hermes Deployment Plan
+## Hermes 部署计划
 
-Pending source confirmation.
+等待来源确认。
 
-Once the exact repository/source is known:
+准确仓库或来源明确后：
 
-1. Record source URL and selected version/commit.
-2. Clone or import Hermes into `third_party/hermes/`.
-3. Read its installation docs.
-4. Identify runtime language, package manager, and required services.
-5. Create `.env.example` for non-secret configuration.
-6. Run minimal local startup.
-7. Run smoke tests:
-   - basic user dialogue
-   - task execution
-   - tool calling
-   - native memory write/read if available
-8. Record commands and results here.
+1. 记录 source URL 和所选版本/commit。
+2. 将 Hermes clone 或导入到 `third_party/hermes/`。
+3. 阅读其安装文档。
+4. 确认运行时语言、包管理器和所需服务。
+5. 为非 secret 配置创建 `.env.example`。
+6. 执行最小本地启动。
+7. 运行 smoke tests：
+   - 基础用户对话
+   - 任务执行
+   - 工具调用
+   - 如果可用，测试原生记忆写入/读取
+8. 在本文件记录命令和结果。
 
-## mem0 Deployment Plan
+## mem0 部署计划
 
-Pending Hermes integration shape.
+等待 Hermes 集成形态明确。
 
-Initial options:
+初始选项：
 
-1. Install mem0 as a package dependency.
-2. Clone mem0 source into `third_party/mem0/`.
-3. Run mem0 as a service if required by the chosen setup.
+1. 将 mem0 作为 package dependency 安装。
+2. 将 mem0 源码 clone 到 `third_party/mem0/`。
+3. 如果所选设置需要，则以服务形式运行 mem0。
 
-First integration should aim for:
+第一次集成应做到：
 
-- explicit memory on/off toggle
-- write memory after conversation/task events
-- retrieve memory before agent response/task planning
-- log memory operations for evaluation
+- 显式的记忆开关
+- 在对话/任务事件后写入记忆
+- 在 agent 回复/任务规划前检索记忆
+- 记录记忆操作，服务于评测
 
-## Environment Variables
+## 环境变量
 
-No environment variables have been finalized yet.
+尚未确定环境变量。
 
-Expected categories:
+预期类别：
 
 - model provider API keys
-- embedding provider API keys or local embedding config
-- memory database path/URL
-- agent runtime config
-- evaluation output directory
+- embedding provider API keys 或本地 embedding 配置
+- 记忆数据库路径/URL
+- agent 运行时配置
+- 评测输出目录
 
-Create `.env.example` once exact dependencies are known.
-
+等准确依赖明确后，创建 `.env.example`。

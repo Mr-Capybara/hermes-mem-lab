@@ -1,47 +1,46 @@
-# Project Rules
+# 项目规则
 
-## Continuity Rules
+## 连续性规则
 
-- Keep project state in repository documents, not only in chat history.
-- Update [Current Status](03-current-status.md) before ending any substantial session.
-- Add a decision record when choosing a dependency, architecture, storage backend, benchmark, or integration path.
-- Add an experiment record whenever running a benchmark, smoke test, or exploratory comparison.
-- Prefer small, reproducible increments over large implicit changes.
+- 项目状态必须保存在仓库文档中，不能只依赖聊天记录。
+- 每次有实质进展的会话结束前，更新 [当前状态](03-current-status.md)。
+- 选择依赖、架构、存储后端、benchmark 或集成路径时，补充决策记录。
+- 每次运行 benchmark、smoke test 或探索性对比时，补充实验记录。
+- 优先采用小步、可复现的增量，而不是大而隐式的改动。
 
-## Engineering Rules
+## 工程规则
 
-- Keep Hermes and mem0 integration loosely coupled at first.
-- Preserve a no-memory baseline.
-- Preserve Hermes native memory as either a baseline or reference unless it becomes clearly irrelevant.
-- Do not optimize memory behavior before the basic deployment and evaluation loop works.
-- Keep configuration explicit so runs are comparable.
-- Record exact commands, environment assumptions, and commit/package versions.
+- 初期保持 Hermes 与 mem0 的松耦合集成。
+- 保留无记忆 baseline。
+- 除非明确不再相关，否则保留 Hermes 原生记忆作为 baseline 或参考实现。
+- 在基础部署和评测闭环跑通前，不提前优化记忆行为。
+- 配置必须显式化，保证不同运行之间可比较。
+- 记录准确命令、环境假设、commit 或 package 版本。
 
-## Repository Rules
+## 仓库规则
 
-- Put external source checkouts under `third_party/` unless a different layout is explicitly recorded.
-- Put local helper scripts under `scripts/`.
-- Put experimental tasks, fixtures, and result files under `experiments/`.
-- Do not commit secrets or real API keys.
-- Use `.env.example` for required environment variables once deployment begins.
+- 外部源码默认放在 `third_party/` 下，除非明确记录了其他布局。
+- 本地辅助脚本放在 `scripts/` 下。
+- 实验任务、fixture 和结果文件放在 `experiments/` 下。
+- 不提交 secret 或真实 API key。
+- 开始部署后，用 `.env.example` 记录所需环境变量。
 
-## Evaluation Rules
+## 评测规则
 
-- Every evaluation should state:
-  - agent mode
-  - memory backend
+- 每次评测都应说明：
+  - agent 模式
+  - 记忆后端
   - model/provider
-  - task set
-  - number of sessions
-  - scoring method
-  - known limitations
-- Prefer deterministic checks where possible.
-- Use LLM-as-judge only when deterministic checks are insufficient, and record the judge model and prompt.
-- Keep raw traces or summaries sufficient for later debugging.
+  - 任务集
+  - session 数量
+  - 评分方法
+  - 已知限制
+- 能用确定性检查时，优先使用确定性检查。
+- 只有在确定性检查不足时才使用 LLM-as-judge，并记录 judge 模型和 prompt。
+- 保留足够的原始 trace 或摘要，便于后续调试。
 
-## Safety Rules
+## 安全规则
 
-- Treat persistent memory, generated skills, scheduled jobs, and filesystem writes as separate risk surfaces.
-- Do not enable broad filesystem, shell, network, or credential access for the agent before the local smoke tests are understood.
-- For early experiments, use toy data and revocable credentials only.
-
+- 将持久记忆、生成的 skill、定时任务、文件系统写入视为不同风险面。
+- 在理解本地 smoke test 行为前，不给 agent 开启过宽的文件系统、shell、网络或凭据访问。
+- 早期实验只使用 toy data 和可撤销凭据。

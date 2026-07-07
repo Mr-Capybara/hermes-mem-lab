@@ -1,27 +1,26 @@
-# DR-XXXX: Title
+# DR-XXXX：标题
 
-Date: YYYY-MM-DD
+日期：YYYY-MM-DD
 
-Status: proposed | accepted | superseded | rejected
+状态：提议中 | 已接受 | 已被替代 | 已拒绝
 
-## Context
+## 背景
 
-What problem or choice is being addressed?
+这里要解决什么问题或选择？
 
-## Decision
+## 决策
 
-What was decided?
+最终决定是什么？
 
-## Alternatives Considered
+## 备选方案
 
-- Option A
-- Option B
+- 方案 A
+- 方案 B
 
-## Consequences
+## 影响
 
-What changes because of this decision?
+这个决策会带来什么变化？
 
-## Follow-Up
+## 后续行动
 
-What should be done next?
-
+下一步应该做什么？

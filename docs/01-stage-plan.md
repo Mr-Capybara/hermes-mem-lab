@@ -1,124 +1,123 @@
-# Stage Plan
+# 阶段规划
 
-## Stage 0: Project Initialization
+## 阶段 0：项目初始化
 
-Status: in progress
+状态：进行中
 
-Goals:
+目标：
 
-- inspect the workspace
-- create durable project documentation
-- record current assumptions and unknowns
-- identify exact Hermes source and deployment method
-- identify mem0 installation path
+- 检查工作区
+- 建立可长期维护的项目文档
+- 记录当前假设和未知项
+- 确认准确的 Hermes 来源与部署方式
+- 确认 mem0 安装路径
 
-Exit criteria:
+退出标准：
 
-- docs structure exists
-- current status and TODO are explicit
-- Hermes upstream/source is confirmed
-- first deployment path is selected
+- 文档结构已建立
+- 当前状态和 TODO 明确
+- Hermes 上游仓库或内部来源已确认
+- 首个部署路径已选定
 
-## Stage 1: Local Hermes Deployment
+## 阶段 1：本地 Hermes 部署
 
-Status: pending
+状态：待开始
 
-Goals:
+目标：
 
-- clone or import Hermes into `third_party/` or another documented location
-- install dependencies
-- run a minimal local Hermes agent
-- verify user dialogue works
-- verify task execution and tool calling work
-- identify Hermes's native memory implementation and storage format
+- 将 Hermes clone 或导入到 `third_party/` 或其他已记录位置
+- 安装依赖
+- 跑通一个最小本地 Hermes agent
+- 验证用户对话可用
+- 验证任务执行和工具调用可用
+- 理解 Hermes 原生记忆实现和存储格式
 
-Suggested deliverables:
+建议交付物：
 
-- deployment notes
-- environment variables template
-- minimal run command
-- smoke test transcript
-- notes on Hermes extension points
+- 部署记录
+- 环境变量模板
+- 最小运行命令
+- smoke test 记录
+- Hermes 扩展点说明
 
-Exit criteria:
+退出标准：
 
-- a future session can start Hermes locally from documented steps
-- a minimal smoke test passes
-- native memory behavior is understood well enough to design a baseline
+- 后续会话可以按文档在本地启动 Hermes
+- 最小 smoke test 通过
+- 原生记忆行为已经足够清楚，可以设计 baseline
 
-## Stage 2: mem0 Integration Prototype
+## 阶段 2：mem0 集成原型
 
-Status: pending
+状态：待开始
 
-Goals:
+目标：
 
-- deploy mem0 locally or as a library dependency
-- build a minimal adapter between Hermes and mem0
-- support memory write and retrieval in at least one user conversation flow
-- make memory behavior configurable so no-memory and mem0 modes can be compared
+- 将 mem0 以本地服务或库依赖形式部署
+- 构建 Hermes 与 mem0 之间的最小 adapter
+- 在至少一个用户对话流程中支持记忆写入和检索
+- 将记忆行为做成可配置，便于对比无记忆模式和 mem0 模式
 
-Suggested deliverables:
+建议交付物：
 
-- adapter design note
-- integration code
-- memory storage location
-- smoke tests for write and recall
-- config toggles for memory on/off
+- adapter 设计说明
+- 集成代码
+- 记忆存储位置说明
+- 写入与召回 smoke test
+- 记忆开关配置
 
-Exit criteria:
+退出标准：
 
-- Hermes can run with mem0-backed memory
-- Hermes can run with memory disabled
-- the same task can be executed under both modes
+- Hermes 可以使用 mem0-backed memory 运行
+- Hermes 可以在禁用记忆的模式下运行
+- 同一个任务可以在两种模式下执行
 
-## Stage 3: Evaluation Harness and Task Set
+## 阶段 3：评测框架与任务集
 
-Status: pending
+状态：待开始
 
-Goals:
+目标：
 
-- define memory evaluation dimensions
-- create a small custom task suite
-- evaluate no-memory baseline vs mem0 integration
-- optionally evaluate Hermes native memory as another baseline
-- record metrics and traces
+- 定义记忆评测维度
+- 创建小规模自定义任务集
+- 评测无记忆 baseline 与 mem0 集成版本
+- 可选地将 Hermes 原生记忆作为另一组 baseline
+- 记录指标与 trace
 
-Suggested deliverables:
+建议交付物：
 
-- benchmark task format
-- runner script
-- result schema
-- first evaluation report
+- benchmark 任务格式
+- runner 脚本
+- 结果 schema
+- 首份评测报告
 
-Exit criteria:
+退出标准：
 
-- at least one reproducible memory benchmark can be run locally
-- results include no-memory and memory-enabled modes
-- failure cases are recorded for future memory-system tuning
+- 至少一个可复现的记忆 benchmark 可以在本地运行
+- 结果包含无记忆模式和有记忆模式
+- 失败案例已记录，供后续记忆系统调优使用
 
-## Deferred Stages
+## 延后阶段
 
-### Stage 4: Memory Optimization
+### 阶段 4：记忆系统优化
 
-Not active yet.
+暂不启动。
 
-Possible directions:
+可能方向：
 
-- retrieval policy tuning
-- memory consolidation
-- conflict resolution
-- expiry and freshness handling
-- skill-memory interaction
-- cost and latency optimization
+- 检索策略调优
+- 记忆压缩与沉淀
+- 冲突解决
+- 过期与新鲜度处理
+- skill 与记忆的交互
+- 成本与延迟优化
 
-### Stage 5: Real-Scenario Validation
+### 阶段 5：真实场景验证
 
-Not active yet.
+暂不启动。
 
-Possible directions:
+可能方向：
 
-- internal company-agent scenarios
-- task continuity across real projects
-- domain knowledge memory
-- production-like security and governance constraints
-
+- 公司内部 agent 场景
+- 真实项目中的任务连续性
+- 领域知识记忆
+- 接近生产环境的安全与治理约束

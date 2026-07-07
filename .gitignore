@@ -1,4 +1,4 @@
-# Secrets and local environment
+# Secret 与本地环境
 .env
 .env.*
 !.env.example
@@ -17,19 +17,18 @@ node_modules/
 .npm/
 .pnpm-store/
 
-# Build and cache outputs
+# 构建与缓存输出
 dist/
 build/
 .cache/
 tmp/
 temp/
 
-# Experiment outputs that may become large
+# 可能很大的实验输出
 experiments/results/
 experiments/traces/
 
-# OS/editor noise
+# 操作系统和编辑器杂项
 .DS_Store
 .idea/
 .vscode/
-

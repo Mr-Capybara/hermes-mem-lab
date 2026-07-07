@@ -1,13 +1,12 @@
-# Scripts
+# 脚本
 
-This directory is for helper scripts used to deploy, run, or evaluate the local agent memory system.
+本目录用于存放部署、运行或评测本地 agent 记忆系统的辅助脚本。
 
-Scripts should be small, documented, and reproducible.
+脚本应保持小型、可说明、可复现。
 
-When adding a script, record:
+添加脚本时，请记录：
 
-- what it does
-- required environment variables
-- expected working directory
-- example command
-
+- 脚本用途
+- 所需环境变量
+- 预期工作目录
+- 示例命令
